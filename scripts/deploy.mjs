@@ -97,7 +97,10 @@ async function resolveMain() {
 
   // The pin must name the commit that has been pushed — a local-only commit
   // will never be served by anyone.
-  const status = run('git', ['status', '--porcelain']).trim();
+  // worker.js is excluded on purpose: the pin is meant to change here, and the
+  // deploy commits it as its own commit afterwards. Excluding it also means a
+  // pin left dirty by a failed upload does not block the retry.
+  const status = run('git', ['status', '--porcelain', '--', '.', ':!worker.js']).trim();
   if (status && !DRY) {
     throw new DeployError(
       'working tree is dirty — commit or stash first, or the pin would name a commit missing these files:\n' + status,
