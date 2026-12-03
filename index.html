@@ -211,7 +211,7 @@
     <div class="phases cv-phases">
       <div class="phase now"><span class="phase-state" aria-hidden="true">Might suit you</span><h3>This could be for you</h3><span class="when">If these are true</span><ul>
         <li><b>You have Type 1 diabetes</b> · as an adult, or as a parent or carer of a child who does.</li>
-        <li><b>You use a Medtronic pump and sensor</b> · the 780G with a Guardian 4 or Simplera sensor is what this is being built for. No pump has run it yet.</li>
+        <li><b>You use a Medtronic pump and sensor</b> · the 780G with an Abbott Instinct sensor is what it has actually run on, since 27 November 2026. Guardian 4 and Simplera are expected to work but have not been tested.</li>
         <li><b>You want a short read, not another dashboard.</b> If you already have three apps open and none of them tell you anything, this is aimed at you.</li>
         <li><b>You are comfortable with a little setup</b>, or you know someone who is, or you would like help with it.</li>
       </ul></div>
@@ -233,13 +233,13 @@
   <section id="pilots" aria-label="Pilot users">
     <div class="kicker">Pilot programme · none live yet · two open</div>
     <h2>Pilot programme: recruiting, not yet running.</h2>
-    <p class="section-sub">This is a small project run by one person, and it is being built carefully. No hardware has run it yet — the maintainer's 780G arrives in November 2026, and it will be the first. Two slots are open now and will be filled after that first run. No logos, no press, no invented numbers.</p>
+    <p class="section-sub">This is a small project run by one person, and it is being built carefully. The first real run is no longer theoretical: the maintainer&rsquo;s own 780G has been feeding this pipeline since 27 November 2026, and the bridge has run against it continuously since 2 December. Two slots remain open. No logos, no press, no invented numbers.</p>
     <div class="pilot-board">
     <div class="pilots">
-      <div class="pilot is-pending">
-        <span class="pilot-state pending"><span class="dot" aria-hidden="true"></span>Reserved · slot 01 · hardware pending</span>
+      <div class="pilot is-running">
+        <span class="pilot-state running"><span class="dot" aria-hidden="true"></span>Running · slot 01 · live since 27 November 2026</span>
         <b>Maintainer's own setup</b>
-        <p>Reserved for the maintainer's own 780G, which arrives in November 2026. Nothing has run on real hardware yet: the bridge has never been executed against a live CareLink account. Medtronic has rolled out MFA on most CareLink accounts since the upstream code was written, so the first login is expected to need work — tracked openly in <a href="https://github.com/NovaLux12/carelink-bridge/issues/12">issue&nbsp;#12</a>.</p>
+        <p>The maintainer&rsquo;s own 780G with an Abbott Instinct sensor. Live since 27 November 2026: pumps, readings, boluses and device status are flowing into Nightscout every few minutes, and the first real-hardware findings have already been fixed and released. The MFA concern recorded before launch turned out not to apply to this account. What that run surfaced is written up in <a href="https://github.com/NovaLux12/carelink-bridge/blob/main/CHANGELOG.md">the changelog</a>, and the remaining known gaps are listed below.</p>
       </div>
       <div class="pilot empty is-open">
         <span class="pilot-state recruiting"><span class="dot" aria-hidden="true"></span>Recruiting · slot 02</span>
@@ -258,7 +258,7 @@
       <div class="slotmap" role="group" aria-label="Pilot slot status: slot 01 reserved pending hardware, slots 02 and 03 recruiting">
         <div class="slotmap-head"><span class="slotmap-title">Pilot places</span><span>none live · two open</span></div>
         <ol>
-          <li class="is-pending"><span class="dot" aria-hidden="true"></span><b>Slot 01 · reserved</b><span>The maintainer · hardware pending</span></li>
+          <li class="is-running"><span class="dot" aria-hidden="true"></span><b>Slot 01 · running</b><span>The maintainer · live since 27 Nov 2026</span></li>
           <li><span class="dot" aria-hidden="true"></span><b>Slot 02 · recruiting</b><span>A household · pump and sensor</span></li>
           <li><span class="dot" aria-hidden="true"></span><b>Slot 03 · recruiting</b><span>A carer · the second reader</span></li>
         </ol>
@@ -298,9 +298,9 @@
   <section id="proof" class="cv-section" aria-label="Why you can trust Loopwise">
     <div class="kicker">Proof, not promises</div>
     <h2>Don&rsquo;t take our word for it.</h2>
-    <p class="section-sub">There are no testimonials here, because no hardware has run this yet and nobody has used it long enough to promise anything. So here is what you can check yourself instead, right now. Start with <a href="/research/">the CareLink API research</a> &mdash; every claim this project makes about Medtronic&rsquo;s servers is cited there, against evidence you can re-run yourself.</p>
+    <p class="section-sub">There are no testimonials here, because one person has run this and that is not enough to promise you anything. What there is instead is a live run you can compare against, and evidence you can check yourself, right now. Start with <a href="/research/">the CareLink API research</a> &mdash; every claim this project makes about Medtronic&rsquo;s servers is cited there, against evidence you can re-run yourself.</p>
     <div class="cv-proof cv-shipped">
-      <a class="proof-item ship-first" href="https://github.com/NovaLux12/carelink-bridge/blob/main/CHANGELOG.md"><span class="ship-kick">Latest bridge release · November 2026</span><b>Ten releases so far, and a written changelog for each</b><span>The unreleased backlog is longer than any single release. Read the history, read the code, run it yourself. Nothing here asks you to take it on trust.</span></a>
+      <a class="proof-item ship-first" href="https://github.com/NovaLux12/carelink-bridge/blob/main/CHANGELOG.md"><span class="ship-kick">Latest bridge release · December 2026</span><b>22 releases so far, and a written changelog for each</b><span>The unreleased backlog is longer than any single release. Read the history, read the code, run it yourself. Nothing here asks you to take it on trust.</span></a>
       <a class="proof-item" href="https://github.com/NovaLux12/carelink-bridge/actions"><b>Every change is tested automatically</b><span>The test results are public, including the ones that failed.</span></a>
       <a class="proof-item" href="/build/"><b>MIT licence, all four tools</b><span>Three of them are public: read them, copy them, change them, check them. That is what an MIT licence means, and the fourth will join them.</span></a>
       <a class="proof-item proof-wide" href="#sample-brief"><b>A sample brief, today</b><span>See exactly what a morning looks like before you commit.</span></a>
@@ -333,7 +333,7 @@
       </details>
       <details class="faq">
         <summary>Which pumps and CGMs does the bridge support?</summary>
-        <p>A Medtronic 780G with a Guardian 4 or Simplera sensor is what this is built for, and the maintainer&rsquo;s own 780G arrives in November 2026 — so nothing has been validated on that hardware yet. Other Medtronic pumps that upload to CareLink will probably work but have not been properly tested, so treat them as untested rather than supported.</p>
+        <p>A Medtronic 780G with an Abbott Instinct sensor is what this has been validated against, running live since 27 November 2026. Guardian 4 and Simplera sensor combinations are expected to work but have not been exercised on real hardware, so treat them as untested rather than supported. Other Medtronic pumps that upload to CareLink will probably work but are equally untested.</p>
       </details>
       <details class="faq">
         <summary>How much does it cost?</summary>

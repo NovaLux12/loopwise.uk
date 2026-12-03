@@ -34,8 +34,8 @@ reports, and repo triage.
 ## Repos
 
 - carelink-bridge (public, MIT): https://github.com/NovaLux12/carelink-bridge
-  Community fork pulling Medtronic pump/CGM data (780G, Guardian 4, Simplera)
-  into Nightscout. Includes BLE device-detection fix, mmol/L conversion at the
+  Community fork pulling Medtronic pump/CGM data (780G with Abbott Instinct,
+  validated live; Guardian 4 and Simplera untested) into Nightscout. Includes BLE device-detection fix, mmol/L conversion at the
   source, atomic credential handling, stale-data watchdog.
 - carelink-api-research (public, MIT): https://github.com/NovaLux12/carelink-api-research
   Read-only, unauthenticated map of Medtronic's CareLink API, which Medtronic
