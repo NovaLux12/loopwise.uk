@@ -3,16 +3,18 @@
 node_modules/
 *.log
 
-# The edge Worker is deliberately NOT tracked.
+# The edge Worker IS tracked, as of 2026-12-03.
 #
-# `wrangler.toml` names `worker.js` as the module entrypoint, but the file
-# itself stays out of git on purpose: it pins the commit whose assets the
-# Worker serves, and that pin is bumped by hand for every deploy. Tracking it
-# would put the Worker and the assets it serves in the same commit, and the
-# Worker would then serve the commit that contains it. That coupling broke on
-# 2026-10-08.
+# It used to be excluded because `PIN` is a commit hash and `worker.js` was
+# maintained in a workspace copy outside git — the reasoning being that
+# tracking it would make the Worker and its assets land in the same commit, so
+# the pin would chase its own tail.
 #
-# The deployed source is maintained in the workspace working copy
-# (projects/loopwise-health/worker.js) and uploaded with a multipart modules
-# PUT. See the site README's Deploy section.
-worker.js
+# That reasoning was right about the symptom and wrong about the cure. Keeping
+# the file out of git is what let it drift: the deployed site sat on a
+# 2026-11-12 pin for three weeks while the claim checker failed 11 of 29
+# claims, because nothing in the repository could see the deployed state and
+# nothing deployed on merge.
+#
+# The pin now resolves to the LAST commit whose assets pass verification, and
+# `scripts/deploy.mjs` advances it in a commit of its own. See DEPLOYMENT.md.

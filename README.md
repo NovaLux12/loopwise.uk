@@ -52,34 +52,59 @@ npm test
 ## Deployment
 
 The site is served by a Cloudflare Worker. [`wrangler.toml`](wrangler.toml)
-holds the deployment config, including the routing that keeps it on the
-`loopwise.uk` edge rather than a `workers.dev` subdomain — the security
-headers the Worker sets do not apply off the edge.
+holds the routing that keeps it on the `loopwise.uk` edge rather than a
+`workers.dev` subdomain — the security headers the Worker sets do not apply off
+the edge.
 
-### The Worker source is not in this repository
+**Deploying is one command.** Push to `main`; the `deploy` workflow verifies,
+pins, uploads and confirms. Locally:
 
-`wrangler.toml` names `worker.js` as the module entrypoint, but `worker.js` is
-**deliberately untracked** (see `.gitignore` for the reasoning). The deployed
-source is maintained in the workspace working copy at
-`projects/loopwise-health/worker.js` and uploaded with a multipart modules
-PUT.
+```bash
+npm run deploy        # verify -> resolve -> pin -> upload -> confirm
+npm run deploy:dry    # everything except the upload
+```
 
-The reason is the `PIN` constant at the top of the Worker. It is a commit
-hash, and the Worker serves the static assets for **that** commit from
-jsDelivr. Tracking `worker.js` here would put the Worker and the assets it
-serves in the same commit — so the Worker would serve the commit that
-contains it, and the pin would be chasing its own tail. The pin is bumped by
-hand for every deploy instead. That coupling is what broke on 2026-10-08.
+### Why it is automated now, and why `worker.js` is tracked
 
-Concretely, a deploy is:
+The Worker serves static assets from jsDelivr at a **commit pin**, and the pin
+is a commit hash. The old process kept `worker.js` out of git — so that the
+Worker and the assets it pin could not land in the same commit and chase their
+own tail — and bumped the pin by hand, as four steps in this README.
 
-1. Commit the site files here, and note the commit hash.
-2. Bump `PIN` in the workspace `worker.js` to that hash.
-3. Upload the Worker with a multipart modules PUT — **not** `wrangler deploy`,
-   which would enable `workers.dev` and take the site off the `loopwise.uk`
-   edge.
-4. The Worker now serves the assets from step 1 and reports repo activity
-   from the live API.
+That reasoning was right about the symptom and wrong about the cure. The file
+being invisible to the repository was the problem: on 2026-11-12 the site was
+pinned and forgotten, and by 2026-12-03 it was serving three-week-old pages
+while its own claim checker failed 11 of 29 claims. A red build had no
+consequence, because nothing deployed on merge.
+
+So:
+
+- **`worker.js` is tracked.** A pin bump is its own commit. The Worker still
+  cannot serve the commit that contains that commit's assets, but now everything
+  is in one history and a human can see the pin.
+- **[`scripts/deploy.mjs`](scripts/deploy.mjs)** does verify → resolve → pin →
+  upload → confirm, and refuses at each step: no upload on a failing claim, no
+  pin for a commit jsDelivr has not fetched, no success claim from an upload
+  response alone.
+- **[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)** runs on
+  every push to `main`, gated on `ci` passing. It commits the advanced pin back
+  with `[skip ci]` so the bump cannot trigger a deploy loop.
+
+The ordering is the safety property and it is asserted in
+[`test/deploy-guards.test.mjs`](test/deploy-guards.test.mjs), so it cannot be
+undone by accident.
+
+### What still needs doing by hand
+
+Nothing on a normal deploy. The workflow needs two repository secrets, set
+once:
+
+| Secret | What |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | scoped to **Workers Scripts: Edit** on this account |
+| `CF_ACCOUNT_ID` | the Cloudflare account id |
+
+`compatibility_date` is pinned at upload time by the script, not inherited.
 
 ## Licence
 

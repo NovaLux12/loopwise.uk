@@ -1,0 +1,84 @@
+name: Deploy
+
+# Deploy the site when main moves.
+#
+# Why this exists: the site sat on a 2026-11-12 pin for three weeks while its
+# own claim checker failed 11 of 29 claims. Nothing deployed on merge, so a red
+# build had no consequence and the deployed state was invisible to the
+# repository. A stale site was therefore not a failure — it was the default.
+#
+# This runs ONLY after `ci` passes on the same commit. The deploy script runs
+# `npm test` again itself; that is deliberate duplication. The workflow gate
+# stops a deploy job existing at all on a red commit, and the in-script check
+# stops a *local* deploy skipping verification. Neither can be relied on alone.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  # A deploy is not idempotent in the sense that matters: two overlapping runs
+  # could pin different commits and the later-finishing one wins. Serialise, and
+  # let the newest commit win rather than the slowest.
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # to commit the advanced PIN
+  actions: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The pin bump is committed back, so this checkout must be able to
+          # write. It is the only write this workflow makes.
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Deploy
+        env:
+          # Scoped to Workers Scripts: Edit on this account, nothing else.
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/deploy.mjs
+
+      - name: Commit the advanced pin
+        run: |
+          # The pin names the commit whose assets were verified, so the bump is a
+          # separate commit — the Worker cannot serve the commit that contains
+          # it, or the pin would chase its own tail.
+          if git diff --quiet worker.js; then
+            echo "PIN already current — nothing to commit"
+            exit 0
+          fi
+          PINNED=$(grep -oP "const PIN = '\K[0-9a-f]{40}" worker.js)
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add worker.js
+          git commit -m "deploy: pin to ${PINNED:0:8} [skip ci]"
+          git push
+
+      - name: Report
+        if: always()
+        run: |
+          echo "### Deploy ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Live: https://loopwise.uk" >> "$GITHUB_STEP_SUMMARY"
+          grep -oP "const PIN = '\K[0-9a-f]{40}" worker.js \
+            | sed 's/^/Pinned to /' >> "$GITHUB_STEP_SUMMARY"
