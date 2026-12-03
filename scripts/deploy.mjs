@@ -229,21 +229,40 @@ async function confirm(sha) {
     ['/build/', 'build.html'],
     ['/research/', 'research.html'],
   ];
+  const want = sha.slice(0, 8);
 
-  for (const [route, file] of pages) {
-    const res = await fetch(`${ZONE}${route}?cb=${bust}`, { headers: { 'cache-control': 'no-cache' } }).catch(
-      () => null,
-    );
-    if (!res || !res.ok) {
-      failures.push(`${route} returned ${res ? res.status : 'no response'}`);
-      continue;
+  // Edge propagation is not instant. Cloudflare serves the OLD Worker body from
+  // some PoPs for a short window after an upload, so asserting once fails
+  // correct deploys — measured 2026-12-03: the stamp moved to the new pin about
+  // a minute after upload, and an immediate single check reported a false
+  // failure. Poll instead, and only fail if it never arrives.
+  let settled = false;
+  for (let attempt = 1; attempt <= 12 && !settled; attempt++) {
+    failures.length = 0;
+    settled = true;
+    for (const [route] of pages) {
+      const res = await fetch(`${ZONE}${route}?cb=${bust}-${attempt}`, {
+        headers: { 'cache-control': 'no-cache' },
+      }).catch(() => null);
+      if (!res || !res.ok) {
+        failures.push(`${route} returned ${res ? res.status : 'no response'}`);
+        settled = false;
+        continue;
+      }
+      const html = await res.text();
+      const pinned = html.match(/\?v=([0-9a-f]{8})/);
+      if (pinned && pinned[1] !== want) {
+        failures.push(`${route} still serves assets pinned to ${pinned[1]}, expected ${want}`);
+        settled = false;
+      }
+      if (attempt === 12 || settled) {
+        console.log(`  ${route} 200 (asset stamp ${pinned ? pinned[1] : 'none'})`);
+      }
     }
-    const html = await res.text();
-    const pinned = html.match(/\?v=([0-9a-f]{8})/);
-    if (sha && pinned && pinned[1] !== sha.slice(0, 8)) {
-      failures.push(`${route} still serves assets pinned to ${pinned[1]}, expected ${sha.slice(0, 8)}`);
+    if (!settled && attempt < 12) {
+      console.log(`  edge has not caught up yet (attempt ${attempt}/12) — waiting 10s`);
+      await sleep(10_000);
     }
-    console.log(`  ${route} 200 (asset stamp ${pinned ? pinned[1] : 'none'})`);
   }
 
   // The specific claims this deploy exists to keep true. Cheap, and they are
