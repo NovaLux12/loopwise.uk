@@ -11,7 +11,7 @@
 
 // /llms.txt is served from the commit-pinned CDN (see STATIC below), so this
 // array is no longer a second source of truth.
-const PIN = 'b344bf9c5f203e955c37641161c5471808822cb2';
+const PIN = 'c2baa3dfc68cae82af6fec8497ff94923da3e39f';
 const CDN = 'https://cdn.jsdelivr.net/gh/NovaLux12/loopwise.uk@' + PIN;
 const ZONE = 'https://loopwise.uk';
 const UA = 'Loopwise-Health-Site/1.0 (+https://loopwise.uk)';
