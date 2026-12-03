@@ -53,8 +53,11 @@ test('refuses to pin a commit jsDelivr cannot serve', () => {
 
 test('refuses to pin from a dirty tree or a non-main branch', () => {
   const block = SRC.slice(at('async function resolveMain'), at('function pin('));
-  assert.ok(block.includes("run('git', ['status', '--porcelain'])"));
+  assert.ok(block.includes("'status', '--porcelain'"));
   assert.ok(block.includes("branch !== 'main'"));
+  // worker.js is excluded: the pin is supposed to change during a deploy, and a
+  // pin left dirty by a failed upload must not block the retry.
+  assert.ok(block.includes(":!worker.js"), 'worker.js must be excluded from the dirty-tree check');
 });
 
 test('does not treat an upload response as a working site', () => {
