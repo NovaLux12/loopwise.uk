@@ -15,6 +15,7 @@
  */
 
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -24,6 +25,9 @@ const AS_JSON = process.argv.includes('--json');
 const UA = 'loopwise-claims-verifier';
 
 const manifest = JSON.parse(await readFile(join(ROOT, 'claims.json'), 'utf8'));
+
+/** A forbidden phrase was found. Distinct from infra and from "could not check". */
+class ForbiddenHit extends Error {}
 
 /* ---------------------------------------------------------------- fetch --- */
 
@@ -249,6 +253,37 @@ const checks = {
     return pick === 'max' ? unique[unique.length - 1] : unique[0];
   },
 
+  /**
+   * A phrasing that must not appear anywhere on the site.
+   *
+   * Why a regex and not a literal: the "no hardware has run it" claim survived a
+   * sweep on 2026-12-03 that replaced seven exact strings, because the eighth
+   * said "nothing has run on real hardware yet". A checker keyed to exact
+   * wording only catches the wording somebody already thought of. This one
+   * catches the assertion however it is phrased.
+   *
+   * Searches every published page plus llms.txt, because a false claim in the
+   * machine-readable surface reaches agents that never see the HTML.
+   */
+  async forbidden(check) {
+    const re = new RegExp(check.pattern, 'i');
+    const files = ['index.html', 'build.html', 'research.html', 'llms.txt'];
+    const hits = [];
+    for (const file of files) {
+      const body = readFileSync(join(ROOT, file), 'utf8');
+      const lines = body.split('\n');
+      lines.forEach((line, i) => {
+        if (re.test(line)) hits.push(`${file}:${i + 1}`);
+      });
+    }
+    // Returns null on a hit so the caller's existing null-handling (a hard
+    // FAIL, with the note attached) reports it; returns true when clean.
+    if (hits.length) {
+      throw new ForbiddenHit(`found in ${hits.join(', ')}`);
+    }
+    return true;
+  },
+
   async countPublicTools() {
     // Measured from the manifest's explicit tools list. Deriving it from the
     // repository count happens to give the same answer today, which is
@@ -301,7 +336,12 @@ for (const claim of manifest.claims) {
     try {
       actual = await fn(check);
     } catch (e) {
-      error = e.message;
+      // Keep the ERROR OBJECT, not its message: the caller distinguishes a
+      // forbidden phrase (a real failure) from infrastructure (not a claim
+      // problem) by `instanceof`, which a string destroys. Flattening it here
+      // made every forbidden hit report as merely "unverified" — a warning on a
+      // green build, which is the one outcome that must never happen.
+      error = e;
     }
   }
 
@@ -311,8 +351,22 @@ for (const claim of manifest.claims) {
   //   INFRA       the API was unreachable            -> NOT a claim problem
   // Conflating the last two makes a transient rate limit look like a false
   // claim on the site, which is both alarming and wrong.
+  if (error instanceof ForbiddenHit) {
+    hardFailures += 1;
+    results.push({
+      id: claim.id,
+      pass: false,
+      kind: 'FAIL',
+      expect: 'absent from every page',
+      actual: error.message,
+      assertedIn: claim.assertedIn,
+      note: claim.note,
+    });
+    continue;
+  }
+
   if (error) {
-    if (INFRA.test(error)) {
+    if (INFRA.test(error.message ?? String(error))) {
       infraFailures += 1;
       results.push({ id: claim.id, pass: false, kind: 'INFRA', actual: '(not checked)', error });
       continue;

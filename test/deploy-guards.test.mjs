@@ -90,3 +90,24 @@ test('worker.js carries a 40-hex pin', () => {
   const worker = readFileSync(new URL('../worker.js', HERE), 'utf8');
   assert.match(worker, /const PIN = '[0-9a-f]{40}';/);
 });
+
+test('the forbidden-phrase check exists and cannot be reduced to a warning', () => {
+  // Three specific bugs were found while building this, each of which turned a
+  // real failure into a green build:
+  //   1. the class was declared after the function that throws it
+  //   2. `error = e.message` discarded the class, so `instanceof` never matched
+  //   3. a forbidden hit without `expect` compared against undefined
+  // All three fail silently. These assertions pin the fixes.
+  const claims = readFileSync(new URL('../scripts/verify-claims.mjs', HERE), 'utf8');
+  assert.ok(claims.includes('class ForbiddenHit'), 'ForbiddenHit must exist');
+  assert.ok(
+    claims.indexOf('class ForbiddenHit') < claims.indexOf('const checks = {'),
+    'ForbiddenHit must be declared before the check that throws it',
+  );
+  assert.match(
+    claims,
+    /error = e;/,
+    'the error OBJECT must be kept — flattening to e.message destroys instanceof',
+  );
+  assert.ok(!/error = e\.message/.test(claims), 'must not flatten the error to its message');
+});

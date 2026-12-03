@@ -437,6 +437,48 @@
       "htmlMustContain": {
         "index.html": "<em>4</em></b><span>tools, 3 public and MIT</span>"
       }
+    },
+    {
+      "id": "prose.noHardwareYet",
+      "assertedIn": [
+        "index.html",
+        "build.html",
+        "research.html",
+        "llms.txt"
+      ],
+      "check": {
+        "type": "forbidden",
+        "pattern": "nothing has (ever )?run|no hardware has (ever )?run|has not (yet )?run on (any )?(real )?hardware|never (been )?(run|executed) against a live|not yet running|none live yet"
+      },
+      "note": "The pump has run live since 27 November 2026. This is a REGEX, not a literal, because the exact-string sweep on 2026-12-03 missed 'nothing has run on real hardware yet' while replacing seven near-identical sentences.",
+      "expect": true
+    },
+    {
+      "id": "prose.firstPilots",
+      "assertedIn": [
+        "index.html"
+      ],
+      "check": {
+        "type": "forbidden",
+        "pattern": "same position as the first pilots|will be the first to report what breaks"
+      },
+      "note": "Claims the maintainer has not run it and would be first to discover breakage. Slot 01 is running, so neither is true.",
+      "expect": true
+    },
+    {
+      "id": "prose.pumpPending",
+      "assertedIn": [
+        "index.html",
+        "build.html",
+        "research.html",
+        "llms.txt"
+      ],
+      "check": {
+        "type": "forbidden",
+        "pattern": "arrives in November 2026|hardware pending|waiting on the pump|never been executed"
+      },
+      "note": "Pre-launch phrasing. The pump arrived 12 November 2026 and has been in use since 27 November.",
+      "expect": true
     }
   ],
   "tools": [
