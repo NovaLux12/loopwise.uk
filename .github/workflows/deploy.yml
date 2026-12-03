@@ -29,8 +29,27 @@ permissions:
   actions: read
 
 jobs:
+  # The gate. Deliberately a NORMAL job rather than `uses: ./.github/workflows/ci.yml`:
+  # a called workflow cannot be granted permissions above the caller's own
+  # top-level block, and ci.yml pins `contents: read` while this workflow needs
+  # `contents: write` to commit the advanced pin. The combination is a
+  # `startup_failure` that produces no job log at all — it fails before the
+  # workflow starts, which is a miserable thing to debug.
+  #
+  # Same command CI runs, so a red claim still blocks the deploy.
   verify:
-    uses: ./.github/workflows/ci.yml
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Claims, links, html, css and the deploy guards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm test
 
   deploy:
     needs: verify
