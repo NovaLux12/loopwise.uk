@@ -50,7 +50,7 @@
 
 <body>
 <div class="announce">
-  <span class="announce-inner"><span class="pulse" aria-hidden="true"></span><span class="announce-text"><b>carelink-bridge v0.3.1</b> · nightscout-mcp in private preview — opt-in only, no telemetry · <a href="/">plain-English version</a></span></span>
+  <span class="announce-inner"><span class="pulse" aria-hidden="true"></span><span class="announce-text"><b>carelink-bridge v0.5.8</b> · nightscout-mcp in private preview — opt-in only, no telemetry · <a href="/">plain-English version</a></span></span>
 </div>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Primary"><div class="wrap">
@@ -141,7 +141,7 @@
     </div>
     <div class="stats">
       <div class="stat" tabindex="0"><b><em>5</em></b><span>repositories · four public and MIT</span><span class="so-what">The fifth is in private preview — see the repository index</span></div>
-      <div class="stat" tabindex="0"><b><em>12</em></b><span>releases shipped across the public repos</span><span class="so-what">v0.1.0 through v0.3.1 on the bridge — see releases</span></div>
+      <div class="stat" tabindex="0"><b><em>29</em></b><span>releases shipped across the public repos</span><span class="so-what">v0.1.0 through v0.5.8 on the bridge — see releases</span></div>
       <div class="stat" tabindex="0"><b><em>2</em></b><span>languages: TypeScript and Python</span><span class="so-what">The Python tools are standard library only — zero dependencies</span></div>
       <div class="stat" tabindex="0"><b><em>0</em></b><span>runtime dependencies in the Python tools</span><span class="so-what">npm run doctor checks the bridge — see quick start</span></div>
     </div>
@@ -158,8 +158,8 @@
     <h2>Get the bridge running.</h2>
     <p class="section-sub">The bridge signs into Medtronic&rsquo;s CareLink service the way the official app does and copies pump and sensor readings into a Nightscout site you run. The user guide budgets about fifteen minutes for the setup itself.</p>
     <div class="grid">
-      <div class="card"><span class="tag neutral">Requirement</span><h3>Node.js 20 or newer</h3><p>The package declares <code>engines.node &gt;=20.0.0</code>. CI runs on Node 20 and 22, so anything outside that range is untested.</p></div>
-      <div class="card"><span class="tag neutral">Requirement</span><h3>A Medtronic pump on CareLink</h3><p>Anything that uploads to CareLink. The maintainer&rsquo;s own 780G arrives November 2026, so no combination has been exercised on real hardware yet.</p></div>
+      <div class="card"><span class="tag neutral">Requirement</span><h3>Node.js 22.12 or newer</h3><p>The package declares <code>engines.node &gt;=22.12.0</code>. CI runs on Node 22 and 24, so anything outside that range is untested. An install on Node 20 fails under <code>npm ci --engine-strict</code>.</p></div>
+      <div class="card"><span class="tag neutral">Requirement</span><h3>A Medtronic pump on CareLink</h3><p>Anything that uploads to CareLink. The maintainer&rsquo;s own 780G + Abbott Instinct has been uploading since 27 November 2026, so that combination is the one exercised against real hardware; others are untested.</p></div>
       <div class="card"><span class="tag neutral">Requirement</span><h3>Somewhere always on</h3><p>A VPS or a machine that stays awake. The installer is idempotent and there is a hardened systemd unit in the repository.</p></div>
     </div>
     <div class="term-win"><div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span class="term-title">carelink-bridge</span></div><div class="term"><span class="c"># verbatim from the README of NovaLux12/carelink-bridge</span>
@@ -170,7 +170,7 @@ npm install &amp;&amp; npm run build
 <span class="g">npm run doctor             # pre-flight check</span>
 <span class="g">npm run login              # one-time OAuth login</span>
 <span class="a">npm start                  # fetch loop</span></div></div>
-    <div class="docs-strip">Then read <code>USER-GUIDE.md</code> for the full stack — Nightscout, the bridge, and the tunnel. The repository also ships <code>docs/ARCHITECTURE.md</code> <code>SECURITY.md</code> <code>CONTRIBUTING.md</code> <code>ROADMAP.md</code> <code>CHANGELOG.md</code> and eight architecture decision records under <code>docs/adr/</code>.</div>
+    <div class="docs-strip">Then read <code>USER-GUIDE.md</code> for the full stack — Nightscout, the bridge, and the tunnel. The repository also ships <code>docs/ARCHITECTURE.md</code> <code>SECURITY.md</code> <code>CONTRIBUTING.md</code> <code>ROADMAP.md</code> <code>CHANGELOG.md</code> and thirteen architecture decision records under <code>docs/adr/</code>.</div>
     <div class="grid dev-row">
       <div class="card"><span class="tag">Already have Nightscout data?</span><h3>Two stdlib-only Python tools</h3><p>Neither talks to Medtronic. They read an existing Nightscout instance and turn history into a weekly report or an SVG chart. Python 3.9 and up; CI exercises 3.9 to 3.13.</p></div>
       <div class="card"><span class="tag">ns-reports</span><h3>Weekly numbers</h3><p>Averages, time in range, lows and highs, basal/bolus split, per-day breakdowns. Text or JSON.</p></div>
@@ -228,7 +228,7 @@ cd ns-cgm-graph
         <span class="tag safe">Public · MIT</span>
         <h3><code>carelink-bridge</code></h3>
         <p>TypeScript. Copies Medtronic pump and CGM data into Nightscout by signing into CareLink the way the official app does.</p>
-        <p><b>Community fork</b> of <code>domien-f/carelink-bridge</code>. Ten releases, v0.1.0 through <code>v0.3.1</code> (12 November 2026). CI on Node 20 and 22. Eight architecture decision records. Open issues are public too.</p>
+        <p><b>Community fork</b> of <code>domien-f/carelink-bridge</code>. 22 releases, v0.1.0 through <code>v0.5.8</code> (3 December 2026). CI on Node 22 and 24. Thirteen architecture decision records. Open issues are public too.</p>
         <p><a href="https://github.com/NovaLux12/carelink-bridge">github.com/NovaLux12/carelink-bridge</a></p>
       </div>
       <div class="card">
@@ -306,7 +306,7 @@ cd ns-cgm-graph
       <div class="card"><span class="tag">Report a flaw</span><h3>security.txt, per RFC 9116</h3><p>Served at <code>/.well-known/security.txt</code> and <code>/security.txt</code>. Prefer GitHub private vulnerability reporting on the repository where the flaw lives.</p></div>
       <div class="card"><span class="tag">Report a flaw</span><h3>Do not open a public issue</h3><p>A public issue leaks the detail to everyone at once. Private advisory or email first, always.</p></div>
     </div>
-    <div class="scope-note cv-scope"><span class="scope-rail" aria-hidden="true"></span><div><b>Known gaps, stated plainly:</b> no pump has run this yet, so nothing is validated on real hardware. <code>carelink-bridge</code> is a fork, not original work, and <code>nightscout-mcp</code> is private, so one of the four tools cannot be read. There is exactly one reviewer, and the overnight brief and clinic report are still composed by hand. These are being fixed, not hidden — check the repositories rather than take this page&rsquo;s word for it.</div></div>
+    <div class="scope-note cv-scope"><span class="scope-rail" aria-hidden="true"></span><div><b>Known gaps, stated plainly:</b> exactly one pump + sensor combination has run this — a 780G with an Abbott Instinct, live since 27 November 2026 — so every other combination is unvalidated on real hardware. <code>carelink-bridge</code> is a fork, not original work, and <code>nightscout-mcp</code> is private, so one of the four tools cannot be read. There is exactly one reviewer, and the overnight brief and clinic report are still composed by hand. These are being fixed, not hidden — check the repositories rather than take this page&rsquo;s word for it.</div></div>
   </section>
   <section id="how-built" class="reveal cv-section" aria-labelledby="how-built-heading">
     <div class="kicker">Who builds this</div>
@@ -325,9 +325,9 @@ cd ns-cgm-graph
     <h2>Recent releases.</h2>
     <p class="section-sub">Per-repository release notes live in the repositories. This is the shape of what has shipped so far, so you can judge whether the cadence is real.</p>
     <div class="grid">
-      <div class="card"><span class="tag safe">carelink-bridge</span><h3>10 releases</h3><p><code>v0.1.0</code> through <code>v0.3.1</code>, the latest tagged 12 November 2026. Public run history on every push to <code>main</code>, on Node 20 and 22.</p><p><a href="https://github.com/NovaLux12/carelink-bridge/releases">Releases</a> · <a href="https://github.com/NovaLux12/carelink-bridge/blob/main/CHANGELOG.md">Changelog</a></p></div>
-      <div class="card"><span class="tag safe">ns-cgm-graph</span><h3>1 release</h3><p><code>v0.1.0</code>, 20 August 2026. The SVG renderer, stdlib only.</p><p><a href="https://github.com/NovaLux12/ns-cgm-graph/releases">Releases</a></p></div>
-      <div class="card"><span class="tag safe">ns-reports</span><h3>1 release, <code>v0.2.0</code></h3><p><code>v0.2.0</code>, 23 October 2026. The weekly numbers, stdlib only.</p><p><a href="https://github.com/NovaLux12/ns-reports/releases">Releases</a></p></div>
+      <div class="card"><span class="tag safe">carelink-bridge</span><h3>22 releases</h3><p><code>v0.1.0</code> through <code>v0.5.8</code>, the latest tagged 3 December 2026. Public run history on every push to <code>main</code>, on Node 22 and 24.</p><p><a href="https://github.com/NovaLux12/carelink-bridge/releases">Releases</a> · <a href="https://github.com/NovaLux12/carelink-bridge/blob/main/CHANGELOG.md">Changelog</a></p></div>
+      <div class="card"><span class="tag safe">ns-cgm-graph</span><h3>4 releases</h3><p><code>v0.1.0</code> through <code>v0.2.2</code>, the latest 30 November 2026. The SVG renderer, stdlib only.</p><p><a href="https://github.com/NovaLux12/ns-cgm-graph/releases">Releases</a></p></div>
+      <div class="card"><span class="tag safe">ns-reports</span><h3>3 releases, latest <code>v0.3.1</code></h3><p><code>v0.2.0</code> through <code>v0.3.1</code>, the latest 30 November 2026. The weekly numbers, stdlib only.</p><p><a href="https://github.com/NovaLux12/ns-reports/releases">Releases</a></p></div>
     </div>
   </section>
   <section id="contributing" class="reveal cv-section">
@@ -335,7 +335,7 @@ cd ns-cgm-graph
     <h2>How to help.</h2>
     <p class="section-sub">This is one person&rsquo;s project, so the useful contributions are specific ones: reproduce something, fix a doc, test on hardware nobody else has.</p>
     <div class="grid">
-      <div class="card"><span class="tag">Most useful</span><h3>Test on your hardware</h3><p>The bridge has not yet run on any pump or sensor combination. Anyone with a different Medtronic setup who can report what does and does not work removes a whole class of blind spot.</p></div>
+      <div class="card"><span class="tag">Most useful</span><h3>Test on your hardware</h3><p>The bridge has run on exactly one combination: a 780G with an Abbott Instinct sensor. Anyone with a different Medtronic setup who can report what does and does not work removes a whole class of blind spot.</p></div>
       <div class="card"><span class="tag">Most useful</span><h3>Report upstream, not downstream</h3><p>Some defects belong to <code>domien-f/carelink-bridge</code>. A fix traced upstream survives the upstream project waking up; a patch only here gets stranded.</p></div>
       <div class="card"><span class="tag">Useful</span><h3>Issues before pull requests</h3><p>Public issues for bugs and features — they move faster than email and leave a trail. The bridge ships a <code>CONTRIBUTING.md</code>; read it first.</p></div>
       <div class="card"><span class="tag">Useful</span><h3>Architecture records</h3><p>Eight ADRs exist for the bridge. New decisions deserve the same treatment: what was decided, and what would reverse it.</p></div>

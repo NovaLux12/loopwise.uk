@@ -85,11 +85,11 @@
         "type": "releaseCount",
         "repo": "bridge"
       },
-      "expect": 10,
+      "expect": 22,
       "note": "Homepage says 'Ten releases so far'. build.html#releases also says '10 releases'.",
       "htmlMustContain": {
-        "index.html": "Ten releases so far",
-        "build.html": "<h3>10 releases</h3>"
+        "index.html": "22 releases so far",
+        "build.html": "<h3>22 releases</h3>"
       }
     },
     {
@@ -104,10 +104,10 @@
         "repo": "bridge",
         "field": "tag_name"
       },
-      "expect": "v0.3.1",
+      "expect": "v0.5.8",
       "note": "Stated four times across /build/: the announce bar, the repo card, the releases card, and the stat subtitle range.",
       "htmlMustContain": {
-        "build.html": "<b>carelink-bridge v0.3.1</b>"
+        "build.html": "<b>carelink-bridge v0.5.8</b>"
       }
     },
     {
@@ -119,10 +119,10 @@
         "type": "latestReleaseDate",
         "repo": "bridge"
       },
-      "expect": "2026-11-12",
+      "expect": "2026-12-03",
       "note": "The releases card prints this date in prose. Date-only, because a timestamp would fail on nothing but would be noise to compare.",
       "htmlMustContain": {
-        "build.html": "12 November 2026"
+        "build.html": "3 December 2026"
       }
     },
     {
@@ -134,10 +134,10 @@
         "type": "latestReleaseMonth",
         "repo": "bridge"
       },
-      "expect": "2026-11",
+      "expect": "2026-12",
       "note": "Homepage kicker says 'Latest bridge release · November 2026'. Month resolution only: that is all the sentence claims.",
       "htmlMustContain": {
-        "index.html": "Latest bridge release · November 2026"
+        "index.html": "Latest bridge release · December 2026"
       }
     },
     {
@@ -154,10 +154,10 @@
           "research"
         ]
       },
-      "expect": 12,
+      "expect": 29,
       "note": "The stat row states a total across the four public repos. Summed from the same four repos the page enumerates, so adding a repo to the page without adding it here fails.",
       "htmlMustContain": {
-        "build.html": "<em>12</em></b><span>releases shipped across the public repos</span>"
+        "build.html": "<em>29</em></b><span>releases shipped across the public repos</span>"
       }
     },
     {
@@ -172,10 +172,10 @@
         "path": ".github/workflows/ci.yml",
         "key": "node"
       },
-      "expect": "20,22",
+      "expect": "22,24",
       "note": "Page says 'CI on Node 20 and 22' in two places. Node majors are bare integers, which ciMatrix cannot read.",
       "htmlMustContain": {
-        "build.html": "CI on Node 20 and 22"
+        "build.html": "CI on Node 22 and 24"
       }
     },
     {
@@ -190,10 +190,10 @@
         "repo": "reports",
         "field": "tag_name"
       },
-      "expect": "v0.2.0",
+      "expect": "v0.3.1",
       "note": "Was published 2026-10-23. The page claimed for weeks that 'No GitHub release object exists for it yet' — a claim with no check behind it, which is exactly why it rotted. This check exists to stop that recurring.",
       "htmlMustContain": {
-        "build.html": "<h3>1 release, <code>v0.2.0</code></h3>"
+        "build.html": "<h3>3 releases, latest <code>v0.3.1</code></h3>"
       }
     },
     {
@@ -205,7 +205,7 @@
         "type": "releaseCount",
         "repo": "reports"
       },
-      "expect": 1
+      "expect": 3
     },
     {
       "id": "bridge.adrCount",
@@ -221,10 +221,10 @@
           "README.md"
         ]
       },
-      "expect": 8,
+      "expect": 13,
       "note": "Site says 'eight architecture decision records' in two places.",
       "htmlMustContain": {
-        "build.html": "Eight architecture decision records"
+        "build.html": "Thirteen architecture decision records"
       }
     },
     {
@@ -364,7 +364,7 @@
         "repo": "graph",
         "field": "tag_name"
       },
-      "expect": "v0.1.0"
+      "expect": "v0.2.2"
     },
     {
       "id": "graph.ciPythonFloor",
@@ -422,22 +422,6 @@
       "htmlMustContain": {
         "build.html": "repositories · four public and MIT",
         "index.html": "<b>5</b><span>repositories, 4 public</span>"
-      }
-    },
-    {
-      "id": "bridge.firstRealRunIssueOpen",
-      "assertedIn": [
-        "index.html#proof"
-      ],
-      "check": {
-        "type": "issueState",
-        "repo": "bridge",
-        "number": 12
-      },
-      "expect": "open",
-      "note": "Issue #12 tracks what the first real hardware run is expected to break; the homepage links to it as proof of honesty. Guarding its state, not a count: open_issues_count includes pull requests and drifts on every triage.",
-      "htmlMustContain": {
-        "index.html": "carelink-bridge/issues/12"
       }
     },
     {
