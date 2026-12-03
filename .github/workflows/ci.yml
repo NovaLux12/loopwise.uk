@@ -13,6 +13,9 @@ on:
   # Claims drift when nobody touches this repo, so re-check daily.
   schedule:
     - cron: '23 6 * * *'
+  # Called by deploy.yml so a deploy can require a green build on the exact
+  # commit it is about to pin.
+  workflow_call: {}
 
 # Cancels superseded runs on the same ref.
 concurrency:

@@ -1,13 +1,16 @@
 {
   "name": "loopwise-site",
   "version": "1.0.0",
-  "description": "loopwise.uk — public site. Claims in the HTML are verified against the GitHub API by CI.",
+  "description": "loopwise.uk \u2014 public site. Claims in the HTML are verified against the GitHub API by CI.",
   "scripts": {
     "lint:html": "html-validate index.html build.html research.html",
     "lint:css": "stylelint \"styles.css\" \"css/*.css\"",
     "check:links": "node scripts/check-links.mjs",
     "verify:claims": "node scripts/verify-claims.mjs",
-    "test": "npm run lint:html && npm run lint:css && npm run check:links && npm run verify:claims"
+    "test": "npm run lint:html && npm run lint:css && npm run check:links && npm run verify:claims && npm run test:guards",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:dry": "node scripts/deploy.mjs --dry-run",
+    "test:guards": "node --test test/deploy-guards.test.mjs"
   },
   "repository": {
     "type": "git",
