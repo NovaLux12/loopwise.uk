@@ -50,7 +50,7 @@
 
 <body>
 <div class="announce">
-  <span class="announce-inner"><span class="pulse" aria-hidden="true"></span><span class="announce-text"><b>carelink-bridge v0.5.8</b> · nightscout-mcp in private preview — opt-in only, no telemetry · <a href="/">plain-English version</a></span></span>
+  <span class="announce-inner"><span class="pulse" aria-hidden="true"></span><span class="announce-text"><b>carelink-bridge v0.5.9</b> · nightscout-mcp in private preview — opt-in only, no telemetry · <a href="/">plain-English version</a></span></span>
 </div>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Primary"><div class="wrap">
@@ -141,13 +141,13 @@
     </div>
     <div class="stats">
       <div class="stat" tabindex="0"><b><em>5</em></b><span>repositories · four public and MIT</span><span class="so-what">The fifth is in private preview — see the repository index</span></div>
-      <div class="stat" tabindex="0"><b><em>29</em></b><span>releases shipped across the public repos</span><span class="so-what">v0.1.0 through v0.5.8 on the bridge — see releases</span></div>
+      <div class="stat" tabindex="0"><b><em>30</em></b><span>releases shipped across the public repos</span><span class="so-what">v0.1.0 through v0.5.9 on the bridge — see releases</span></div>
       <div class="stat" tabindex="0"><b><em>2</em></b><span>languages: TypeScript and Python</span><span class="so-what">The Python tools are standard library only — zero dependencies</span></div>
       <div class="stat" tabindex="0"><b><em>0</em></b><span>runtime dependencies in the Python tools</span><span class="so-what">npm run doctor checks the bridge — see quick start</span></div>
     </div>
     <div class="principles">
       <div class="principle"><b>Correctness before cleverness</b><span>The mmol/L conversion shipped before any feature work. A bridge that misreports units is worse than no bridge at all.</span></div>
-      <div class="principle"><b>Write it down</b><span>Architecture records, security models, changelogs. The bridge carries eight ADRs — the paper trail behind the decisions, including the ones we would reverse.</span></div>
+      <div class="principle"><b>Write it down</b><span>Architecture records, security models, changelogs. The bridge carries fifteen ADRs — the paper trail behind the decisions, including the ones we would reverse.</span></div>
       <div class="principle"><b>No silent forks</b><span>Every carried fix is traceable upstream. If upstream wakes up, the fixes fold back. This project is keeping it alive, not replacing it.</span></div>
     </div>
   </header>
@@ -170,7 +170,7 @@ npm install &amp;&amp; npm run build
 <span class="g">npm run doctor             # pre-flight check</span>
 <span class="g">npm run login              # one-time OAuth login</span>
 <span class="a">npm start                  # fetch loop</span></div></div>
-    <div class="docs-strip">Then read <code>USER-GUIDE.md</code> for the full stack — Nightscout, the bridge, and the tunnel. The repository also ships <code>docs/ARCHITECTURE.md</code> <code>SECURITY.md</code> <code>CONTRIBUTING.md</code> <code>ROADMAP.md</code> <code>CHANGELOG.md</code> and thirteen architecture decision records under <code>docs/adr/</code>.</div>
+    <div class="docs-strip">Then read <code>USER-GUIDE.md</code> for the full stack — Nightscout, the bridge, and the tunnel. The repository also ships <code>docs/ARCHITECTURE.md</code> <code>SECURITY.md</code> <code>CONTRIBUTING.md</code> <code>ROADMAP.md</code> <code>CHANGELOG.md</code> and fifteen architecture decision records under <code>docs/adr/</code>.</div>
     <div class="grid dev-row">
       <div class="card"><span class="tag">Already have Nightscout data?</span><h3>Two stdlib-only Python tools</h3><p>Neither talks to Medtronic. They read an existing Nightscout instance and turn history into a weekly report or an SVG chart. Python 3.9 and up; CI exercises 3.9 to 3.13.</p></div>
       <div class="card"><span class="tag">ns-reports</span><h3>Weekly numbers</h3><p>Averages, time in range, lows and highs, basal/bolus split, per-day breakdowns. Text or JSON.</p></div>
@@ -228,7 +228,7 @@ cd ns-cgm-graph
         <span class="tag safe">Public · MIT</span>
         <h3><code>carelink-bridge</code></h3>
         <p>TypeScript. Copies Medtronic pump and CGM data into Nightscout by signing into CareLink the way the official app does.</p>
-        <p><b>Community fork</b> of <code>domien-f/carelink-bridge</code>. 22 releases, v0.1.0 through <code>v0.5.8</code> (3 December 2026). CI on Node 22 and 24. Thirteen architecture decision records. Open issues are public too.</p>
+        <p><b>Community fork</b> of <code>domien-f/carelink-bridge</code>. 23 releases, v0.1.0 through <code>v0.5.9</code> (5 December 2026). CI on Node 22 and 24. Fifteen architecture decision records. Open issues are public too.</p>
         <p><a href="https://github.com/NovaLux12/carelink-bridge">github.com/NovaLux12/carelink-bridge</a></p>
       </div>
       <div class="card">
@@ -325,7 +325,7 @@ cd ns-cgm-graph
     <h2>Recent releases.</h2>
     <p class="section-sub">Per-repository release notes live in the repositories. This is the shape of what has shipped so far, so you can judge whether the cadence is real.</p>
     <div class="grid">
-      <div class="card"><span class="tag safe">carelink-bridge</span><h3>22 releases</h3><p><code>v0.1.0</code> through <code>v0.5.8</code>, the latest tagged 3 December 2026. Public run history on every push to <code>main</code>, on Node 22 and 24.</p><p><a href="https://github.com/NovaLux12/carelink-bridge/releases">Releases</a> · <a href="https://github.com/NovaLux12/carelink-bridge/blob/main/CHANGELOG.md">Changelog</a></p></div>
+      <div class="card"><span class="tag safe">carelink-bridge</span><h3>23 releases</h3><p><code>v0.1.0</code> through <code>v0.5.9</code>, the latest tagged 5 December 2026. Public run history on every push to <code>main</code>, on Node 22 and 24.</p><p><a href="https://github.com/NovaLux12/carelink-bridge/releases">Releases</a> · <a href="https://github.com/NovaLux12/carelink-bridge/blob/main/CHANGELOG.md">Changelog</a></p></div>
       <div class="card"><span class="tag safe">ns-cgm-graph</span><h3>4 releases</h3><p><code>v0.1.0</code> through <code>v0.2.2</code>, the latest 30 November 2026. The SVG renderer, stdlib only.</p><p><a href="https://github.com/NovaLux12/ns-cgm-graph/releases">Releases</a></p></div>
       <div class="card"><span class="tag safe">ns-reports</span><h3>3 releases, latest <code>v0.3.1</code></h3><p><code>v0.2.0</code> through <code>v0.3.1</code>, the latest 30 November 2026. The weekly numbers, stdlib only.</p><p><a href="https://github.com/NovaLux12/ns-reports/releases">Releases</a></p></div>
     </div>
@@ -338,7 +338,7 @@ cd ns-cgm-graph
       <div class="card"><span class="tag">Most useful</span><h3>Test on your hardware</h3><p>The bridge has run on exactly one combination: a 780G with an Abbott Instinct sensor. Anyone with a different Medtronic setup who can report what does and does not work removes a whole class of blind spot.</p></div>
       <div class="card"><span class="tag">Most useful</span><h3>Report upstream, not downstream</h3><p>Some defects belong to <code>domien-f/carelink-bridge</code>. A fix traced upstream survives the upstream project waking up; a patch only here gets stranded.</p></div>
       <div class="card"><span class="tag">Useful</span><h3>Issues before pull requests</h3><p>Public issues for bugs and features — they move faster than email and leave a trail. The bridge ships a <code>CONTRIBUTING.md</code>; read it first.</p></div>
-      <div class="card"><span class="tag">Useful</span><h3>Architecture records</h3><p>Eight ADRs exist for the bridge. New decisions deserve the same treatment: what was decided, and what would reverse it.</p></div>
+      <div class="card"><span class="tag">Useful</span><h3>Architecture records</h3><p>Fifteen ADRs exist for the bridge. New decisions deserve the same treatment: what was decided, and what would reverse it.</p></div>
       <div class="card"><span class="tag">Honest gap</span><h3>One reviewer, not two</h3><p>A code of conduct and <code>CODEOWNERS</code> ship with the bridge and the two Python tools. The API research repository and the private MCP server have neither yet. What does not exist either way is a second pair of eyes: <code>CODEOWNERS</code> names a single owner, so every change is reviewed by one person. If you would rather be that person, start here.</p></div>
       <div class="card"><span class="tag">Private by default</span><h3>Do not file a security flaw publicly</h3><p>Use <code>security.txt</code> or GitHub private advisories. A public issue spreads the detail before anyone can patch it.</p></div>
     </div>
@@ -349,7 +349,7 @@ cd ns-cgm-graph
     <p class="section-sub">Half of what looks like jargon here is two acronyms and a units question. All of it is defined in the repositories too.</p>
     <div class="faq-list cv-faq">
       <details class="faq"><summary>What is the Model Context Protocol?</summary><p>An open standard that lets an assistant call tools exposed by a program. <code>nightscout-mcp</code> is a Nightscout server in those terms: sixty read tools, six write tools.</p></details>
-      <details class="faq"><summary>What is an ADR?</summary><p>An architecture decision record — a short dated note recording why a technical decision was taken and what would reverse it. The bridge publishes eight under <code>docs/adr/</code>.</p></details>
+      <details class="faq"><summary>What is an ADR?</summary><p>An architecture decision record — a short dated note recording why a technical decision was taken and what would reverse it. The bridge publishes fifteen under <code>docs/adr/</code>.</p></details>
       <details class="faq"><summary>Why does the mmol/L conversion matter so much?</summary><p>The UK measures glucose in mmol/L; CareLink and Nightscout trade in mg/dL. Mixing them makes looping clients over-deliver insulin, so the bridge converts at the ingest site rather than trusting each consumer to get it right.</p></details>
       <details class="faq"><summary>What are GMI, TIR and CV?</summary><p>Three standard summary numbers. GMI estimates HbA1c from mean sensor glucose. TIR is the share of readings between 3.9 and 10.0 mmol/L. CV is variability relative to the mean, with under 36% the usual clinical target.</p></details>
       <details class="faq"><summary>What is a CGM SGV?</summary><p>A sensor glucose value: one reading from a continuous glucose monitor, usually timestamped and interpolated by the platform rather than read straight off the sensor.</p></details>
