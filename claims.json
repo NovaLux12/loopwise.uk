@@ -85,11 +85,11 @@
         "type": "releaseCount",
         "repo": "bridge"
       },
-      "expect": 23,
+      "expect": 24,
       "note": "Homepage and build.html#releases both print the bridge release count.",
       "htmlMustContain": {
-        "index.html": "23 releases so far",
-        "build.html": "<h3>23 releases</h3>"
+        "index.html": "24 releases so far",
+        "build.html": "<h3>24 releases</h3>"
       }
     },
     {
@@ -104,10 +104,10 @@
         "repo": "bridge",
         "field": "tag_name"
       },
-      "expect": "v0.5.9",
+      "expect": "v0.5.10",
       "note": "Stated four times across /build/: the announce bar, the repo card, the releases card, and the stat subtitle range.",
       "htmlMustContain": {
-        "build.html": "<b>carelink-bridge v0.5.9</b>"
+        "build.html": "<b>carelink-bridge v0.5.10</b>"
       }
     },
     {
@@ -119,10 +119,10 @@
         "type": "latestReleaseDate",
         "repo": "bridge"
       },
-      "expect": "2026-12-05",
+      "expect": "2026-12-16",
       "note": "The releases card prints this date in prose. Date-only, because a timestamp would fail on nothing but would be noise to compare.",
       "htmlMustContain": {
-        "build.html": "5 December 2026"
+        "build.html": "16 December 2026"
       }
     },
     {
@@ -154,10 +154,10 @@
           "research"
         ]
       },
-      "expect": 30,
+      "expect": 31,
       "note": "The stat row states a total across the four public repos. Summed from the same four repos the page enumerates, so adding a repo to the page without adding it here fails.",
       "htmlMustContain": {
-        "build.html": "<em>30</em></b><span>releases shipped across the public repos</span>"
+        "build.html": "<em>31</em></b><span>releases shipped across the public repos</span>"
       }
     },
     {
@@ -221,10 +221,10 @@
           "README.md"
         ]
       },
-      "expect": 15,
+      "expect": 17,
       "note": "Site states the ADR count in several places on /build/.",
       "htmlMustContain": {
-        "build.html": "Fifteen architecture decision records"
+        "build.html": "Seventeen architecture decision records"
       }
     },
     {
