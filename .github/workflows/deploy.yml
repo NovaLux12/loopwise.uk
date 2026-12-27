@@ -103,12 +103,19 @@ jobs:
           git checkout -b "deploy/pin-$SHORT"
           git add worker.js
           git commit -m "deploy: pin to $SHORT"
-          git push origin "deploy/pin-$SHORT"
-          gh pr create \
-            --base main \
-            --head "deploy/pin-$SHORT" \
-            --title "deploy: pin to $SHORT" \
-            --body "Pin bump from the Deploy workflow for commit $SHORT. The Worker serves jsDelivr assets at this pin; this one-line change brings the tracked pin in line with what is already live. Auto-merge is enabled; the required verify check gates the merge."
+          # --force-with-lease: a failed earlier run may have left the same
+          # branch behind; re-pushing the identical pin bump must not be
+          # rejected for a diverged history nobody else owns.
+          git push --force-with-lease origin "deploy/pin-$SHORT"
+          # Reuse an open bump PR for this pin if a retry left one behind.
+          EXISTING=$(gh pr list --head "deploy/pin-$SHORT" --state open --json number --jq '.[0].number' || true)
+          if [ -z "$EXISTING" ]; then
+            gh pr create \
+              --base main \
+              --head "deploy/pin-$SHORT" \
+              --title "deploy: pin to $SHORT" \
+              --body "Pin bump from the Deploy workflow for commit $SHORT. The Worker serves jsDelivr assets at this pin; this one-line change brings the tracked pin in line with what is already live. Auto-merge is enabled; the required verify check gates the merge."
+          fi
           gh pr merge "deploy/pin-$SHORT" --squash --auto
 
       - name: Report
