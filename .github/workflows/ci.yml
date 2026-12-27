@@ -8,6 +8,12 @@ name: CI
 on:
   push:
     branches: [main]
+    # The pin-bump PR lands as "deploy: pin to <sha> (#N)" — a commit whose
+    # tree pin names its own parent. Running the full check on it again is
+    # harmless but pointless; the real loop guard is paths-ignore in
+    # deploy.yml, which stops Deploy re-firing on worker.js-only pushes.
+    paths-ignore:
+      - worker.js
   pull_request:
     branches: [main]
   # Claims drift when nobody touches this repo, so re-check daily.
