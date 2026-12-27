@@ -15,6 +15,12 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # The pin-bump PR lands as "deploy: pin to <sha> (#N)" — a commit whose
+    # tree pin names its own parent. Deploying it again would open another
+    # bump PR, forever. paths-ignore on the one file it touches is the
+    # termination condition the old [skip ci] push used to provide.
+    paths-ignore:
+      - worker.js
   workflow_dispatch: {}
 
 concurrency:
