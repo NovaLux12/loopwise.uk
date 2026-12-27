@@ -94,6 +94,22 @@ test('worker.js carries a 40-hex pin', () => {
   assert.match(worker, /const PIN = '[0-9a-f]{40}';/);
 });
 
+test('the advanced pin lands as a PR, never a direct push to protected main', () => {
+  // main requires `verify` with admins enforced, so a bot direct-push is
+  // rejected GH006 — including a "[skip ci]" one, which never runs the check
+  // it would need. The pin bump must go branch -> PR -> auto-merge, where
+  // `verify` runs on the PR commit. Reverting to `git push` on main brings
+  // back a deploy that uploads fine and then fails at the last step.
+  const yml = readFileSync(new URL('../.github/workflows/deploy.yml', HERE), 'utf8');
+  assert.match(yml, /gh pr create/);
+  assert.match(yml, /--auto/);
+  // Comments may explain why [skip ci] was wrong; INVOCATIONS must not use it.
+  const code = yml.replace(/^\s*#.*$/gm, '');
+  assert.ok(!/\[skip ci\]/.test(code), 'no executable line may use [skip ci]');
+  const step = code.slice(code.indexOf('Commit the advanced pin'));
+  assert.ok(!/^\s*git push\s*$/m.test(step), 'the pin step must not push straight to main');
+});
+
 test('the forbidden-phrase check exists and cannot be reduced to a warning', () => {
   // Three specific bugs were found while building this, each of which turned a
   // real failure into a green build:

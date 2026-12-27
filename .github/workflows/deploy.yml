@@ -25,8 +25,9 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write # to commit the advanced PIN
+  contents: write # to commit the advanced PIN and open its bump PR
   actions: read
+  pull-requests: write # the pin bump lands as a PR (see below)
 
 jobs:
   # The gate. Deliberately a NORMAL job rather than `uses: ./.github/workflows/ci.yml`:
@@ -78,20 +79,37 @@ jobs:
         run: node scripts/deploy.mjs
 
       - name: Commit the advanced pin
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # The pin names the commit whose assets were verified, so the bump is a
           # separate commit — the Worker cannot serve the commit that contains
           # it, or the pin would chase its own tail.
+          #
+          # It lands as a PR, not a direct push: `main` is protected with a
+          # required `verify` check and admins enforced, so a bot direct-push
+          # (even "[skip ci]") is rejected GH006 before it lands. The PR gives
+          # `verify` a commit to run on; auto-merge squash-lands it, the push
+          # re-triggers this workflow, the pin is then current and this step
+          # exits with nothing to commit. Self-terminating by construction.
           if git diff --quiet worker.js; then
             echo "PIN already current — nothing to commit"
             exit 0
           fi
           PINNED=$(grep -oP "const PIN = '\K[0-9a-f]{40}" worker.js)
+          SHORT="${PINNED:0:8}"
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "deploy/pin-$SHORT"
           git add worker.js
-          git commit -m "deploy: pin to ${PINNED:0:8} [skip ci]"
-          git push
+          git commit -m "deploy: pin to $SHORT"
+          git push origin "deploy/pin-$SHORT"
+          gh pr create \
+            --base main \
+            --head "deploy/pin-$SHORT" \
+            --title "deploy: pin to $SHORT" \
+            --body "Pin bump from the Deploy workflow for commit $SHORT. The Worker serves jsDelivr assets at this pin; this one-line change brings the tracked pin in line with what is already live. Auto-merge is enabled; the required verify check gates the merge."
+          gh pr merge "deploy/pin-$SHORT" --squash --auto
 
       - name: Report
         if: always()
