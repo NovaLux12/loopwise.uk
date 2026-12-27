@@ -221,10 +221,10 @@
           "README.md"
         ]
       },
-      "expect": 17,
+      "expect": 18,
       "note": "Site states the ADR count in several places on /build/.",
       "htmlMustContain": {
-        "build.html": "Seventeen architecture decision records"
+        "build.html": "Eighteen architecture decision records"
       }
     },
     {
